@@ -632,6 +632,17 @@ text = '\n'.join(lines)
     }
 
     #[test]
+    fn test_concat_files_empty_with_none_template() {
+        init_tracing();
+        let temp_dir = tempdir().unwrap();
+        let mut config = create_test_config(vec![temp_dir.path().to_string_lossy().to_string()]);
+        config.output_template = None;
+
+        let output = yek::concat_files(&[], &config).unwrap();
+        assert_eq!(output, "");
+    }
+
+    #[test]
     fn test_concat_files_json_output_special_chars_in_filename() {
         init_tracing();
         let temp_dir = tempdir().unwrap();

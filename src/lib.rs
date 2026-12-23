@@ -239,14 +239,13 @@ pub fn concat_files(files: &[ProcessedFile], config: &YekConfig) -> anyhow::Resu
         )?
     } else {
         // Use the user-defined template
-        let template = unescaped_template
-            .as_ref()
-            .expect("output_template should be set");
         files_to_include
             .iter()
             .map(|f| {
                 let content = format_content_with_line_numbers(&f.content, config.line_numbers);
-                template
+                unescaped_template
+                    .as_ref()
+                    .expect("output_template should be set")
                     .replace("FILE_PATH", &f.rel_path)
                     .replace("FILE_CONTENT", &content)
             })
